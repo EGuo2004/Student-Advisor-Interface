@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: student-advisor
+      POSTGRES_PASSWORD: student-advisor
+      POSTGRES_DB: student-advisor
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./database/main.sql://docker-entrypoint-initdb.d/main.sql
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+volumes:
+  db-data:

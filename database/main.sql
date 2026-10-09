@@ -35,6 +35,8 @@ CREATE TABLE StudentRequirements (
     RIN INT,
     RequirementID INT,
     CourseCode VARCHAR(20),
+    Semester VARCHAR(30) NOT NULL,
+    Year INT NOT NULL CHECK (Year >= 0),
     PRIMARY KEY (RIN, RequirementID),
     UNIQUE (RIN, CourseCode),
     FOREIGN KEY (RIN) REFERENCES Students(RIN) ON DELETE CASCADE,
