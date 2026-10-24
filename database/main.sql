@@ -1,8 +1,10 @@
 BEGIN;
 
+DROP TABLE IF EXISTS Alerts;
+DROP TABLE IF EXISTS StudentRequirements;
+DROP TABLE IF EXISTS PlanOfStudy;
 DROP TABLE IF EXISTS Overrides;
 DROP TABLE IF EXISTS Requirements;
-DROP TABLE IF EXISTS StudentRequirements;
 DROP TABLE IF EXISTS Courses;
 DROP TABLE IF EXISTS Students;
 
@@ -10,17 +12,25 @@ CREATE TABLE Students
 (
     RIN INTEGER PRIMARY KEY,
     StudentName VARCHAR(150) NOT NULL,
-    Coterminal BOOLEAN NOT NULL DEFAULT FALSE,
+    DegreeType VARCHAR(100) NOT NULL DEFAULT 'Traditional'
+        CHECK (DegreeType IN ('Coterminal', 'Accelerated', 'Traditional')),
+    FullTime BOOLEAN NOT NULL DEFAULT TRUE,
     Email VARCHAR(255) NOT NULL UNIQUE,
     TotalCredits INTEGER NOT NULL DEFAULT 0 CHECK (TotalCredits >= 0),
     FocusTrack VARCHAR(150)
+);
+
+CREATE TABLE PlanOfStudy (
+    RIN INT PRIMARY KEY,
+    file_name VARCHAR(255) NOT NULL,
+    file_data BYTEA NOT NULL,
+    FOREIGN KEY (RIN) REFERENCES Students(RIN) ON DELETE CASCADE
 );
 
 CREATE TABLE Courses (
     CourseCode VARCHAR(20) PRIMARY KEY,
     CourseName VARCHAR(200) NOT NULL,
     CourseCredits INTEGER NOT NULL CHECK (CourseCredits >= 0),
-    CourseSemester VARCHAR(30) NOT NULL,
     CourseType VARCHAR(100),
     CourseCategory VARCHAR(100) NOT NULL
 );
@@ -44,8 +54,8 @@ CREATE TABLE StudentRequirements (
     FOREIGN KEY (CourseCode) REFERENCES Courses(CourseCode) ON DELETE CASCADE
 );
 
-CREATE TABLE Overrides (
-    OverrideID INT PRIMARY KEY,
+CREATE TABLE Alerts (
+    AlertID INT PRIMARY KEY,
     RIN INT NOT NULL,
     RequirementID INT NOT NULL,
     Reason TEXT NOT NULL,
