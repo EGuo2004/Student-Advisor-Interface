@@ -1,0 +1,17 @@
+from flask import Blueprint, jsonify, request, current_app
+from api.config import get_db_connection
+
+requirements_bp = Blueprint("requirements", __name__)
+connection = get_db_connection()
+
+@requirements_bp.route("/requirements", methods=["GET"])
+def get_requirements():
+    try:
+        cursor = connection.cursor()
+        cursor.execute("SELECT * FROM requirements")
+        requirements = cursor.fetchall()
+        cursor.close()
+        return jsonify(requirements), 200
+    except Exception as e:
+        current_app.logger.info("%s", e)
+        return jsonify({"error": "An error occurred while fetching requirements."}), 500
