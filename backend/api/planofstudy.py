@@ -11,7 +11,6 @@ def get_plan_of_study():
         if not rin:
             return jsonify(good=False, error="RIN is required"), 400
 
-        connection = get_db_connection()
         cursor = connection.cursor()
 
         cursor.execute(

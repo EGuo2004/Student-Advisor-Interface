@@ -17,7 +17,8 @@ CREATE TABLE Students
     FullTime BOOLEAN NOT NULL DEFAULT TRUE,
     Email VARCHAR(255) NOT NULL UNIQUE,
     TotalCredits INTEGER NOT NULL DEFAULT 0 CHECK (TotalCredits >= 0),
-    FocusTrack VARCHAR(150)
+    FocusTrack VARCHAR(150) NOT NULL,
+    GraduationSemester VARCHAR(30) NOT NULL
 );
 
 CREATE TABLE PlanOfStudy (
@@ -55,10 +56,11 @@ CREATE TABLE StudentRequirements (
 );
 
 CREATE TABLE Alerts (
-    AlertID INT PRIMARY KEY,
+    AlertID SERIAL NOT NULL,
     RIN INT NOT NULL,
     RequirementID INT NOT NULL,
     Reason TEXT NOT NULL,
+    PRIMARY KEY (AlertID),
     UNIQUE (RIN, RequirementID),
     FOREIGN KEY (RIN) REFERENCES Students(RIN) ON DELETE CASCADE,
     FOREIGN KEY (RequirementID) REFERENCES Requirements(RequirementID) ON DELETE CASCADE
