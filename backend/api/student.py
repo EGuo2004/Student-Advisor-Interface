@@ -120,7 +120,6 @@ def update_student():
         rin = data.get("RIN")
         student_name = data.get("StudentName")
         DegreeType = data.get("DegreeType")
-        FullTime = data.get("FullTime")
         Email = data.get("Email")
         TotalCredits = data.get("TotalCredits")
         FocusTrack = data.get("FocusTrack")
