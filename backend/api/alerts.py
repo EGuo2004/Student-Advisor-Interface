@@ -108,6 +108,7 @@ def delete_alerts():
             return jsonify(good=False, error="RIN is required"), 400
 
 
+        connection = get_db_connection()
         cursor = connection.cursor()
         if requirement_id:
             cursor.execute(

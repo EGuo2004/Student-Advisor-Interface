@@ -61,9 +61,11 @@ def create_student():
         rin = data.get("RIN")
         student_name = data.get("StudentName")
         DegreeType = data.get("DegreeType", "Traditional")
-        FullTime = data.get("FullTime", True)
         Email = data.get("Email")
         TotalCredits = data.get("TotalCredits", 0)
+        FullTime = True
+        if TotalCredits < 12:
+            FullTime = False
         FocusTrack = data.get("FocusTrack")
         GraduationSemester = data.get("GraduationSemester")
 
@@ -98,6 +100,8 @@ def create_student():
             "INSERT INTO Students (RIN, StudentName, DegreeType, FullTime, Email, TotalCredits, FocusTrack, GraduationSemester) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
             (rin, student_name, DegreeType, FullTime, Email, TotalCredits, FocusTrack, GraduationSemester)
         )
+
+        
         connection.commit()
 
         cursor.close()
@@ -137,14 +141,15 @@ def update_student():
         if DegreeType is not None:
             update_fields.append('"DegreeType" = %s')
             params.append(DegreeType)
-        if FullTime is not None:
-            update_fields.append('"FullTime" = %s')
-            params.append(FullTime)
         if Email is not None:
             update_fields.append('"Email" = %s')
             params.append(Email)
         if TotalCredits is not None:
             update_fields.append('"TotalCredits" = %s')
+            if TotalCredits < 12:
+                update_fields.append('"FullTime" = FALSE')
+            else:
+                update_fields.append('"FullTime" = TRUE')
             params.append(TotalCredits)
         if FocusTrack is not None:
             update_fields.append('"FocusTrack" = %s')
