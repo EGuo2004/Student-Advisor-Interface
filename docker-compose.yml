@@ -7,7 +7,7 @@ services:
       POSTGRES_DB: student-advisor
     volumes:
       - db-data:/var/lib/postgresql
-      - ./database/main.sql://docker-entrypoint-initdb.d/main.sql
+      - ./database/main.sql:/docker-entrypoint-initdb.d/main.sql
   frontend:
     build: ./frontend
     ports:
@@ -16,6 +16,12 @@ services:
     build: ./backend
     ports:
       - "5000:5000"
+    environment:
+      DATABASE_NAME: student-advisor
+      DATABASE_USER: student-advisor
+      DATABASE_PASSWORD: student-advisor
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
     depends_on:
       - db
 
