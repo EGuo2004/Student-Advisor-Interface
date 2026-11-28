@@ -3,7 +3,7 @@ from api.config import get_db_connection
 
 student_bp = Blueprint("student", __name__)
 
-@student_bp.route("/api/student", methods=["GET"])
+@student_bp.route("/student", methods=["GET"])
 def get_student():
     try:
         query_params = request.args
@@ -54,7 +54,7 @@ def get_student():
         current_app.logger.info("%s", e)
         return jsonify(good=False, error="internal server error"), 500
 
-@student_bp.route("/api/student", methods=["POST"])
+@student_bp.route("/student", methods=["POST"])
 def create_student():
     try:
         data = request.get_json()
@@ -113,7 +113,7 @@ def create_student():
         current_app.logger.info("%s", e)
         return jsonify(good=False, error="internal server error"), 500
     
-@student_bp.route("/api/student", methods=["PUT"])
+@student_bp.route("/student", methods=["PUT"])
 def update_student():
     try:
         data = request.get_json()
@@ -184,7 +184,7 @@ def update_student():
         return jsonify(good=False, error="internal server error"), 500
 
 
-@student_bp.route("/api/student", methods=["DELETE"])
+@student_bp.route("/student", methods=["DELETE"])
 def delete_student():
     try:
         query_params = request.args
