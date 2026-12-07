@@ -1,5 +1,3 @@
-from multiprocessing.dummy import connection
-
 from flask import Blueprint, jsonify, request, current_app
 from api.config import get_db_connection
 
@@ -16,7 +14,7 @@ def get_courses():
         cursor = connection.cursor()
 
         cursor.execute(
-            "SELECT * FROM Courses WHERE CourseCode = %s",
+            "SELECT * FROM CourseCategories JOIN Courses ON CourseCategories.CourseCode = Courses.CourseCode WHERE Courses.CourseCode = %s",
             (courses,)
         )
         data = cursor.fetchall()
@@ -49,15 +47,25 @@ def create_course():
             return jsonify(good=False, error="CourseCode, CourseName, CourseCredits, CourseType, and CourseCategory are required"), 400
 
         connection = get_db_connection()
-        cursor = connection.cursor()
+        with connection:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1 FROM Courses WHERE CourseCode = %s", (course_code,))
+                course_exists = cursor.fetchone() is not None
 
-        cursor.execute(
-            "INSERT INTO Courses (CourseCode, CourseName, CourseCredits, CourseType, CourseCategory) VALUES (%s, %s, %s, %s, %s)",
-            (course_code, course_name, credits, course_type, course_category)
-        )
-        connection.commit()
+                if not course_exists:
+                    if not course_name or credits is None:
+                        return jsonify(good=False, error="CourseName and CourseCredits are required for a new course"), 400
+                    if not isinstance(credits, int) or isinstance(credits, bool) or credits <= 0:
+                        return jsonify(good=False, error="CourseCredits must be a positive integer"), 400
 
-        cursor.close()
+                    cursor.execute("INSERT INTO Courses (CourseCode, CourseName, CourseCredits) VALUES (%s, %s, %s)", (course_code, course_name, credits))
+
+                cursor.execute(
+                    "INSERT INTO CourseCategories (CourseCode, CourseType, CourseCategory) VALUES (%s, %s, %s)",
+                    (course_code, course_type, course_category)
+                )
+                connection.commit()
+                cursor.close()
         connection.close()
         return jsonify(good=True, message="Course created successfully"), 201
     
@@ -72,8 +80,6 @@ def update_course():
         course_code = data.get("CourseCode")
         course_name = data.get("CourseName")
         credits = data.get("CourseCredits")
-        course_type = data.get("CourseType")
-        course_category = data.get("CourseCategory")
 
         if not course_code:
             return jsonify(good=False, error="CourseCode is required"), 400
@@ -90,12 +96,6 @@ def update_course():
         if credits is not None:
             update_fields.append("CourseCredits = %s")
             update_values.append(credits)
-        if course_type is not None:
-            update_fields.append("CourseType = %s")
-            update_values.append(course_type)
-        if course_category is not None:
-            update_fields.append("CourseCategory = %s")
-            update_values.append(course_category)
 
         if not update_fields:
             return jsonify(good=False, error="At least one field to update is required"), 400
@@ -136,6 +136,7 @@ def delete_courses():
             "DELETE FROM Courses WHERE CourseCode = %s",
             (courses,)
         )
+
         if cursor.rowcount == 0:
             cursor.close()
             connection.close()
