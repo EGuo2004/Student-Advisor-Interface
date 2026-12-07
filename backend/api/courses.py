@@ -60,13 +60,12 @@ def create_course():
 
                     cursor.execute("INSERT INTO Courses (CourseCode, CourseName, CourseCredits) VALUES (%s, %s, %s)", (course_code, course_name, credits))
 
-        cursor.execute(
-            "INSERT INTO CourseCategories (CourseCode, CourseType, CourseCategory) VALUES (%s, %s, %s)",
-            (course_code, course_type, course_category)
-        )
-        connection.commit()
-
-        cursor.close()
+                cursor.execute(
+                    "INSERT INTO CourseCategories (CourseCode, CourseType, CourseCategory) VALUES (%s, %s, %s)",
+                    (course_code, course_type, course_category)
+                )
+                connection.commit()
+                cursor.close()
         connection.close()
         return jsonify(good=True, message="Course created successfully"), 201
     

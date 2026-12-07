@@ -1,0 +1,3505 @@
+{
+  "info": {
+    "_postman_id": "1a619647-6236-4f91-8fed-9009739069e8",
+    "name": "API Test Collection",
+    "description": "This collection tests every single endpoint for the Plan of Study API as it currently stands. Run the folders in order against a freshly seeded database (main.sql): later folders reuse the test student created in the Student folder and remove it in Cleanup.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39609644"
+  },
+  "item": [
+    {
+      "name": "Student",
+      "item": [
+        {
+          "name": "Student Get",
+          "item": [
+            {
+              "name": "Student Get By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});",
+                      "",
+                      "pm.test(\"Data contains the expected value\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].rin).to.equal(987654321);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=987654321",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "987654321"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get By RIN: No Match",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=100",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get: Missing Query Parameters",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get By GraduationSemester: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});",
+                      "",
+                      "pm.test(\"Data has the expected length\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData.length).to.equal(3);",
+                      "});",
+                      "",
+                      "pm.test(\"All students match the semester\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    const allMatch = responseData.every(item => item.graduationsemester === \"Spring 2027\");",
+                      "    pm.expect(allMatch).to.be.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?GraduationSemester=Spring 2027",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "GraduationSemester",
+                      "value": "Spring 2027"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get Multiple: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});",
+                      "",
+                      "pm.test(\"Data has the expected length\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData.length).to.equal(1);",
+                      "});",
+                      "",
+                      "pm.test(\"Data contains the expected value\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].rin).to.equal(987654321);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=987654321&GraduationSemester=Spring 2027",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "987654321"
+                    },
+                    {
+                      "key": "GraduationSemester",
+                      "value": "Spring 2027"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get Multiple: No Match",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=987654321&GraduationSemester=Fall 2030",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "987654321"
+                    },
+                    {
+                      "key": "GraduationSemester",
+                      "value": "Fall 2030"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the get_student endpoint."
+        },
+        {
+          "name": "Student Add",
+          "item": [
+            {
+              "name": "Student Add: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"StudentName\": \"Test Student\",\r\n  \"DegreeType\": \"Accelerated\",\r\n  \"Email\": \"teststudent@rpi.edu\",\r\n  \"TotalCredits\": 20,\r\n  \"FocusTrack\": \"Networking\",\r\n  \"GraduationSemester\": \"Fall 2027\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get: Student Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});",
+                      "",
+                      "pm.test(\"Data contains the expected value\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].rin).to.equal(111222333);",
+                      "});",
+                      "",
+                      "pm.test(\"Data was added properly\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].studentname).to.equal(\"Test Student\");",
+                      "    pm.expect(responseData[0].degreetype).to.equal(\"Accelerated\");",
+                      "    pm.expect(responseData[0].totalcredits).to.equal(20);",
+                      "});",
+                      "",
+                      "pm.test(\"FullTime was derived from TotalCredits\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].fulltime).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Add: Missing Field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 555666777,\r\n  \"StudentName\": \"Invalid Student\",\r\n  \"DegreeType\": \"Traditional\",\r\n  \"TotalCredits\": 20,\r\n  \"FocusTrack\": \"Networking\",\r\n  \"GraduationSemester\": \"Fall 2027\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the create_student endpoint."
+        },
+        {
+          "name": "Student Edit",
+          "item": [
+            {
+              "name": "Student Edit By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"StudentName\": \"Test Student Updated\",\r\n  \"TotalCredits\": 36,\r\n  \"FocusTrack\": \"Web Science\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get: Student Edited",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});",
+                      "",
+                      "pm.test(\"Data contains the expected value\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].rin).to.equal(111222333);",
+                      "});",
+                      "",
+                      "pm.test(\"Data was edited properly\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].studentname).to.equal(\"Test Student Updated\");",
+                      "    pm.expect(responseData[0].focustrack).to.equal(\"Web Science\");",
+                      "    pm.expect(responseData[0].totalcredits).to.equal(36);",
+                      "});",
+                      "",
+                      "pm.test(\"FullTime was derived from TotalCredits\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].fulltime).to.equal(true);",
+                      "});",
+                      "",
+                      "pm.test(\"Untouched fields were not changed\", function () {",
+                      "    const responseData = pm.response.json().data;",
+                      "    pm.expect(responseData[0].email).to.equal(\"teststudent@rpi.edu\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Edit By RIN: Missing Field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"StudentName\": \"Should Not Apply\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the update_student endpoint."
+        },
+        {
+          "name": "Student Delete",
+          "item": [
+            {
+              "name": "Student Delete By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Get: Student Deleted",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Delete: Missing Query Parameters",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Student Delete By RIN: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is false\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(false);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/student?RIN=100",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all the tests for delete_student. It creates its own disposable student so the persistent test student is not touched."
+        }
+      ],
+      "description": "This folder contains all of the tests related to the Students Database."
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Courses Get",
+          "item": [
+            {
+              "name": "Courses Get By CourseCode: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursecode).to.equal(\"CSCI-4380\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the joined course and category values\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursename).to.equal(\"Database Systems\");\r",
+                      "    pm.expect(responseData[0].coursecredits).to.equal(4);\r",
+                      "    pm.expect(responseData[0].coursetype).to.equal(\"Database\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=CSCI-4380",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "CSCI-4380"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get By CourseCode: Multiple Categories",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(7);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=CSCI-6390",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "CSCI-6390"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get By CourseCode: No Match",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=FAKE-0000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "FAKE-0000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get: Missing CourseCode",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the get_courses endpoint."
+        },
+        {
+          "name": "Courses Add",
+          "item": [
+            {
+              "name": "Courses Add: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\r",
+                      "    pm.response.to.have.status(201);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"CourseCode\": \"TEST-1000\",\r\n  \"CourseName\": \"Test Course\",\r\n  \"CourseCredits\": 3,\r\n  \"CourseType\": \"Database\",\r\n  \"CourseCategory\": \"Database\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get: Course Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursecode).to.equal(\"TEST-1000\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data was added properly\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursename).to.equal(\"Test Course\");\r",
+                      "    pm.expect(responseData[0].coursecredits).to.equal(3);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=TEST-1000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "TEST-1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Add: Missing Field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"CourseCode\": \"TEST-2000\",\r\n  \"CourseName\": \"Invalid Course\",\r\n  \"CourseCredits\": 3,\r\n  \"CourseType\": \"Database\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Add: Existing Course New Category",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\r",
+                      "    pm.response.to.have.status(201);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"CourseCode\": \"TEST-1000\",\r\n  \"CourseName\": \"Test Course\",\r\n  \"CourseCredits\": 3,\r\n  \"CourseType\": \"Software\",\r\n  \"CourseCategory\": \"Software\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get: Category Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(2);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Both categories are present\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    const types = responseData.map(item => item.coursetype);\r",
+                      "    pm.expect(types).to.include(\"Database\");\r",
+                      "    pm.expect(types).to.include(\"Software\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=TEST-1000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "TEST-1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the create_course endpoint."
+        },
+        {
+          "name": "Courses Edit",
+          "item": [
+            {
+              "name": "Courses Edit By CourseCode: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"CourseCode\": \"TEST-1000\",\r\n  \"CourseName\": \"Test Course Updated\",\r\n  \"CourseCredits\": 4\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get: Course Edited",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursecode).to.equal(\"TEST-1000\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data was edited properly\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursename).to.equal(\"Test Course Updated\");\r",
+                      "    pm.expect(responseData[0].coursecredits).to.equal(4);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=TEST-1000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "TEST-1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Edit By CourseCode: Missing Field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"CourseName\": \"Should Not Apply\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Edit By CourseCode: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"CourseCode\": \"FAKE-0000\",\r\n  \"CourseName\": \"Nothing\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the update_course endpoint."
+        },
+        {
+          "name": "Courses Delete",
+          "item": [
+            {
+              "name": "Courses Delete By CourseCode: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=TEST-1000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "TEST-1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Get: Course Deleted",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=TEST-1000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "TEST-1000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Delete: Missing CourseCode",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Courses Delete By CourseCode: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/courses?CourseCode=FAKE-0000",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "CourseCode",
+                      "value": "FAKE-0000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all the tests for delete_courses."
+        }
+      ],
+      "description": "This folder contains all of the tests related to the Courses and CourseCategories Databases."
+    },
+    {
+      "name": "Requirements",
+      "item": [
+        {
+          "name": "Requirements Get",
+          "item": [
+            {
+              "name": "Requirements Get: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response is an array of all 10 requirements\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    pm.expect(responseData).to.be.an(\"array\");\r",
+                      "    pm.expect(responseData.length).to.equal(10);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    const capstone = responseData.find(row => row[0] === 9);\r",
+                      "    pm.expect(capstone).to.eql([9, \"Capstone\", \"Capstone\"]);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/requirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "requirements"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the get_requirements endpoint."
+        }
+      ],
+      "description": "This folder contains all of the tests related to the Requirements Database."
+    },
+    {
+      "name": "StudentRequirements",
+      "item": [
+        {
+          "name": "StudentRequirements Get",
+          "item": [
+            {
+              "name": "StudentRequirements Get By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(10);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"All rows belong to the student\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    const allMatch = responseData.every(item => item.rin === 987654321);\r",
+                      "    pm.expect(allMatch).to.be.true;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    const row = responseData.find(item => item.requirementid === 1);\r",
+                      "    pm.expect(row.coursecode).to.equal(\"MGMT-6570\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=987654321",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "987654321"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Get By RIN: No Match",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=100",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Get: Missing RIN",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the get_student_requirements endpoint."
+        },
+        {
+          "name": "StudentRequirements Add",
+          "item": [
+            {
+              "name": "Student Add: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "",
+                      "pm.test(\"Good is true\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  pm.expect(responseData.good).to.equal(true);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"StudentName\": \"Test Student\",\r\n  \"DegreeType\": \"Accelerated\",\r\n  \"Email\": \"teststudent@rpi.edu\",\r\n  \"TotalCredits\": 20,\r\n  \"FocusTrack\": \"Networking\",\r\n  \"GraduationSemester\": \"Fall 2027\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/student",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "student"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Add: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\r",
+                      "    pm.response.to.have.status(201);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 1,\r\n  \"CourseCode\": \"CSCI-4380\",\r\n  \"Semester\": \"Fall\",\r\n  \"Year\": 2026\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Get: Requirement Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].requirementid).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data was added properly\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursecode).to.equal(\"CSCI-4380\");\r",
+                      "    pm.expect(responseData[0].semester).to.equal(\"Fall\");\r",
+                      "    pm.expect(responseData[0].year).to.equal(2026);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Add: Missing Field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 2,\r\n  \"Semester\": \"Fall\",\r\n  \"Year\": 2026\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Get: Invalid Requirement Not Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the create_student_requirements endpoint."
+        },
+        {
+          "name": "StudentRequirements Edit",
+          "item": [
+            {
+              "name": "StudentRequirements Edit By RIN And RequirementID: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 1,\r\n  \"CourseCode\": \"ITWS-6250\",\r\n  \"Semester\": \"Spring\",\r\n  \"Year\": 2027\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Get: Requirement Edited",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].requirementid).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data was edited properly\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].coursecode).to.equal(\"ITWS-6250\");\r",
+                      "    pm.expect(responseData[0].semester).to.equal(\"Spring\");\r",
+                      "    pm.expect(responseData[0].year).to.equal(2027);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Edit By RIN And RequirementID: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 5,\r\n  \"CourseCode\": \"CSCI-4380\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the update_student_requirements endpoint."
+        },
+        {
+          "name": "StudentRequirements Delete",
+          "item": [
+            {
+              "name": "StudentRequirements Delete By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Get: Requirements Deleted",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Delete: Missing RIN",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "StudentRequirements Delete By RIN: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/studentrequirements?RIN=100",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "studentrequirements"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all the tests for delete_student_requirements."
+        }
+      ],
+      "description": "This folder contains all of the tests related to the StudentRequirements Database."
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "Alerts Add",
+          "item": [
+            {
+              "name": "Alerts Add: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\r",
+                      "    pm.response.to.have.status(201);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 1,\r\n  \"Reason\": \"Missing required Database course\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: Alert Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].alertid).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data was added properly\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].requirementid).to.equal(1);\r",
+                      "    pm.expect(responseData[0].reason).to.equal(\"Missing required Database course\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Add: Missing Field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: Invalid Alert Not Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Add: Second Alert",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\r",
+                      "    pm.response.to.have.status(201);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 2,\r\n  \"Reason\": \"Missing required Data Analytics course\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: Second Alert Added",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(2);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    const alert = responseData.find(item => item.alertid === 2);\r",
+                      "    pm.expect(alert).to.not.be.undefined;\r",
+                      "    pm.expect(alert.requirementid).to.equal(2);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the create_alert endpoint. It runs first because no alerts exist in the seed data."
+        },
+        {
+          "name": "Alerts Get",
+          "item": [
+            {
+              "name": "Alerts Get By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(2);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"All rows belong to the student\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    const allMatch = responseData.every(item => item.rin === 111222333);\r",
+                      "    pm.expect(allMatch).to.be.true;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get By RIN: No Alerts",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=987654321",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "987654321"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: Missing RIN",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the get_alerts endpoint."
+        },
+        {
+          "name": "Alerts Edit",
+          "item": [
+            {
+              "name": "Alerts Edit By AlertID: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 1,\r\n  \"Reason\": \"Updated reason\",\r\n  \"AlertID\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: Alert Edited",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(2);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data was edited properly\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    const alert = responseData.find(item => item.alertid === 1);\r",
+                      "    pm.expect(alert.reason).to.equal(\"Updated reason\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Edit By AlertID: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"RIN\": 111222333,\r\n  \"RequirementID\": 1,\r\n  \"Reason\": \"Updated reason\",\r\n  \"AlertID\": 50\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all of the tests related to the update_alert endpoint."
+        },
+        {
+          "name": "Alerts Delete",
+          "item": [
+            {
+              "name": "Alerts Delete By RIN And RequirementID: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333&RequirementID=2",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    },
+                    {
+                      "key": "RequirementID",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: Single Alert Deleted",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data contains the expected value\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData[0].alertid).to.equal(1);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Delete By RIN: Succeed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Get: All Alerts Deleted",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is true\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(true);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data has the expected length\", function () {\r",
+                      "    const responseData = pm.response.json().data;\r",
+                      "    pm.expect(responseData.length).to.equal(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=111222333",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "111222333"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Delete: Missing RIN",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alerts Delete By RIN: ID Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Good is false\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  pm.expect(responseData.good).to.equal(false);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "127.0.0.1:5000/alerts?RIN=100",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "alerts"
+                  ],
+                  "query": [
+                    {
+                      "key": "RIN",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "This folder contains all the tests for delete_alerts."
+        }
+      ],
+      "description": "This folder contains all of the tests related to the Alerts Database."
+    }
+  ]
+}

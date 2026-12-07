@@ -11,11 +11,11 @@ def get_student():
         params = []
 
         if "RIN" in query_params:
-            conditions.append('"RIN" = %s')
+            conditions.append('RIN = %s')
             params.append(query_params["RIN"])
 
         if "GraduationSemester" in query_params:
-            conditions.append('"GraduationSemester" = %s')
+            conditions.append('GraduationSemester = %s')
             params.append(query_params["GraduationSemester"])
 
         if not conditions:
@@ -64,7 +64,7 @@ def create_student():
         Email = data.get("Email")
         TotalCredits = data.get("TotalCredits", 0)
         FullTime = True
-        if TotalCredits < 12:
+        if TotalCredits < 30:
             FullTime = False
         FocusTrack = data.get("FocusTrack")
         GraduationSemester = data.get("GraduationSemester")
@@ -135,26 +135,26 @@ def update_student():
         params = []
 
         if student_name is not None:
-            update_fields.append('"StudentName" = %s')
+            update_fields.append('StudentName = %s')
             params.append(student_name)
         if DegreeType is not None:
-            update_fields.append('"DegreeType" = %s')
+            update_fields.append('DegreeType = %s')
             params.append(DegreeType)
         if Email is not None:
-            update_fields.append('"Email" = %s')
+            update_fields.append('Email = %s')
             params.append(Email)
         if TotalCredits is not None:
-            update_fields.append('"TotalCredits" = %s')
-            if TotalCredits < 12:
-                update_fields.append('"FullTime" = FALSE')
+            update_fields.append('TotalCredits = %s')
+            if TotalCredits < 30:
+                update_fields.append('FullTime = FALSE')
             else:
-                update_fields.append('"FullTime" = TRUE')
+                update_fields.append('FullTime = TRUE')
             params.append(TotalCredits)
         if FocusTrack is not None:
-            update_fields.append('"FocusTrack" = %s')
+            update_fields.append('FocusTrack = %s')
             params.append(FocusTrack)
         if GraduationSemester is not None:
-            update_fields.append('"GraduationSemester" = %s')
+            update_fields.append('GraduationSemester = %s')
             params.append(GraduationSemester)
         if not update_fields:
             return jsonify(good=False, error="At least one field to update is required"), 400
@@ -164,7 +164,7 @@ def update_student():
         query_string = f"""
             UPDATE Students
             SET {", ".join(update_fields)}
-            WHERE "RIN" = %s
+            WHERE RIN = %s
         """
 
         cursor.execute(query_string, tuple(params))
@@ -192,11 +192,11 @@ def delete_student():
         params = []
 
         if "RIN" in query_params:
-            conditions.append('"RIN" = %s')
+            conditions.append('RIN = %s')
             params.append(query_params["RIN"])
 
         if "GraduationSemester" in query_params:
-            conditions.append('"GraduationSemester" = %s')
+            conditions.append('GraduationSemester = %s')
             params.append(query_params["GraduationSemester"])
 
         if not conditions:

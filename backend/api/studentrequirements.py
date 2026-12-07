@@ -33,6 +33,7 @@ def get_student_requirements():
         current_app.logger.info("%s", e)
         return jsonify(good=False, error="internal server error"), 500
 
+
 @studentrequirements_bp.route("/studentrequirements", methods=["POST"])
 def create_student_requirements():
     try:
