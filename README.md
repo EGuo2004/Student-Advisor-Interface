@@ -90,6 +90,10 @@ The plan for the project was to go further and have a rudimentary frontend that 
 
 This helped me achieve many of my goals, especially regarding project management and backend design. In terms of database design and API frameworks, I have a better understanding of how to create and improve them. For project management, I learned how to pace myself and set goals and deadlines, along with being flexible and adaptive. I also achieved a significant amount in frontend design, in which I was able to create a framework on my own.
 
+---
+Email: eguocsit@gmail.com
+Discord: w_d12 
 
+Discord Preferred
 
 
